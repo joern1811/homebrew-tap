@@ -6,28 +6,26 @@ require_relative "lib/custom_download_strategy"
 class SecretsHelper < Formula
   desc "Some tools for managing secrets."
   homepage "https://github.com/joern1811/secrets-helper"
-  version "1.0.0"
+  version "1.1.0"
   license "MIT"
 
   on_macos do
-    on_intel do
-      url "https://github.com/joern1811/secrets-helper/releases/download/v1.0.0/secrets-helper_Darwin_x86_64.tar.gz",
-          using: GitHubPrivateRepositoryReleaseDownloadStrategy
-      sha256 "b146f5abd193287c63d3e0f6c453566ac258a4564269b8ee7e1cba83c9b913ac"
+    if Hardware::CPU.intel?
+      url "https://github.com/joern1811/secrets-helper/releases/download/v1.1.0/secrets-helper_Darwin_x86_64.tar.gz", using: GitHubPrivateRepositoryReleaseDownloadStrategy
+      sha256 "9a30dd9a8270d995fa91bbf0d115bdbb9df131b1b0412153fe3b41d506007701"
 
-      def install
+      define_method(:install) do
         bin.install "secrets-helper"
         bash_completion.install "completions/secrets-helper.bash" => "secrets-helper"
         zsh_completion.install "completions/secrets-helper.zsh" => "_secrets-helper"
         fish_completion.install "completions/secrets-helper.fish"
       end
     end
-    on_arm do
-      url "https://github.com/joern1811/secrets-helper/releases/download/v1.0.0/secrets-helper_Darwin_arm64.tar.gz",
-          using: GitHubPrivateRepositoryReleaseDownloadStrategy
-      sha256 "ebe1eec973602048281201e0531079844e5c151dab8027233a8aa3705b8e5f43"
+    if Hardware::CPU.arm?
+      url "https://github.com/joern1811/secrets-helper/releases/download/v1.1.0/secrets-helper_Darwin_arm64.tar.gz", using: GitHubPrivateRepositoryReleaseDownloadStrategy
+      sha256 "c1c70483343daaf687ed40f33e4df7acf04583ede759ef21b9f53278a3e2c93a"
 
-      def install
+      define_method(:install) do
         bin.install "secrets-helper"
         bash_completion.install "completions/secrets-helper.bash" => "secrets-helper"
         zsh_completion.install "completions/secrets-helper.zsh" => "_secrets-helper"
@@ -37,32 +35,24 @@ class SecretsHelper < Formula
   end
 
   on_linux do
-    on_intel do
-      if Hardware::CPU.is_64_bit?
-        url "https://github.com/joern1811/secrets-helper/releases/download/v1.0.0/secrets-helper_Linux_x86_64.tar.gz",
-            using: GitHubPrivateRepositoryReleaseDownloadStrategy
-        sha256 "1263c57c5526365af7723aed23756caef5b5259d2fc60da200dd38c577857d9c"
-
-        def install
-          bin.install "secrets-helper"
-          bash_completion.install "completions/secrets-helper.bash" => "secrets-helper"
-          zsh_completion.install "completions/secrets-helper.zsh" => "_secrets-helper"
-          fish_completion.install "completions/secrets-helper.fish"
-        end
+    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
+      url "https://github.com/joern1811/secrets-helper/releases/download/v1.1.0/secrets-helper_Linux_x86_64.tar.gz", using: GitHubPrivateRepositoryReleaseDownloadStrategy
+      sha256 "8cf9754bf7aab6233120f1045d11487159e0e4c9ff7a8b5f932a933331403b7e"
+      define_method(:install) do
+        bin.install "secrets-helper"
+        bash_completion.install "completions/secrets-helper.bash" => "secrets-helper"
+        zsh_completion.install "completions/secrets-helper.zsh" => "_secrets-helper"
+        fish_completion.install "completions/secrets-helper.fish"
       end
     end
-    on_arm do
-      if Hardware::CPU.is_64_bit?
-        url "https://github.com/joern1811/secrets-helper/releases/download/v1.0.0/secrets-helper_Linux_arm64.tar.gz",
-            using: GitHubPrivateRepositoryReleaseDownloadStrategy
-        sha256 "5d502f0cc1a109164c98bef30d9764e97a596dcd675c590f756c204da9a33017"
-
-        def install
-          bin.install "secrets-helper"
-          bash_completion.install "completions/secrets-helper.bash" => "secrets-helper"
-          zsh_completion.install "completions/secrets-helper.zsh" => "_secrets-helper"
-          fish_completion.install "completions/secrets-helper.fish"
-        end
+    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+      url "https://github.com/joern1811/secrets-helper/releases/download/v1.1.0/secrets-helper_Linux_arm64.tar.gz", using: GitHubPrivateRepositoryReleaseDownloadStrategy
+      sha256 "7c60ac206f16f4fec0e840301c26c826218c9617b9a1ef100cbc2829fafd2c21"
+      define_method(:install) do
+        bin.install "secrets-helper"
+        bash_completion.install "completions/secrets-helper.bash" => "secrets-helper"
+        zsh_completion.install "completions/secrets-helper.zsh" => "_secrets-helper"
+        fish_completion.install "completions/secrets-helper.fish"
       end
     end
   end
