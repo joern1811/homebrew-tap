@@ -5,15 +5,15 @@
 class Ai < Formula
   desc ""
   homepage "https://github.com/joern1811/ai"
-  version "0.5.0"
+  version "0.5.1"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/joern1811/ai/releases/download/v0.5.0/ai_Darwin_x86_64.tar.gz"
-      sha256 "619e119809d55187091cd2fe9c955f9f7d85f436b2c7b194e4aa1121e18ba97d"
+      url "https://github.com/joern1811/ai/releases/download/v0.5.1/ai_Darwin_x86_64.tar.gz"
+      sha256 "19ff56276b34d488d4502b139b582e1ed88d0ead78444b97f7b648ad5b842aa3"
 
-      def install
+      define_method(:install) do
         bin.install "ai"
         bash_completion.install "completions/ai.bash" => "ai"
         zsh_completion.install "completions/ai.zsh" => "_ai"
@@ -21,10 +21,10 @@ class Ai < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/joern1811/ai/releases/download/v0.5.0/ai_Darwin_arm64.tar.gz"
-      sha256 "36fe32dc19b7e507e6dce88f36c675fc431edf51e7a382a6ce1e1b74b72a5518"
+      url "https://github.com/joern1811/ai/releases/download/v0.5.1/ai_Darwin_arm64.tar.gz"
+      sha256 "306615fb1a36741ebd3ee5bce563142057712590febdc6c2dbc228f8c80e5a64"
 
-      def install
+      define_method(:install) do
         bin.install "ai"
         bash_completion.install "completions/ai.bash" => "ai"
         zsh_completion.install "completions/ai.zsh" => "_ai"
@@ -34,30 +34,24 @@ class Ai < Formula
   end
 
   on_linux do
-    if Hardware::CPU.intel?
-      if Hardware::CPU.is_64_bit?
-        url "https://github.com/joern1811/ai/releases/download/v0.5.0/ai_Linux_x86_64.tar.gz"
-        sha256 "5b1e28c62bb54d1fe4e0e33b7aba448a630b85956bc014954660cb28caa772fe"
-
-        def install
-          bin.install "ai"
-          bash_completion.install "completions/ai.bash" => "ai"
-          zsh_completion.install "completions/ai.zsh" => "_ai"
-          fish_completion.install "completions/ai.fish"
-        end
+    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
+      url "https://github.com/joern1811/ai/releases/download/v0.5.1/ai_Linux_x86_64.tar.gz"
+      sha256 "195cc08feda38a37b43e41ac5312110b939da75bba58b14937a48bd4e85dbaa1"
+      define_method(:install) do
+        bin.install "ai"
+        bash_completion.install "completions/ai.bash" => "ai"
+        zsh_completion.install "completions/ai.zsh" => "_ai"
+        fish_completion.install "completions/ai.fish"
       end
     end
-    if Hardware::CPU.arm?
-      if Hardware::CPU.is_64_bit?
-        url "https://github.com/joern1811/ai/releases/download/v0.5.0/ai_Linux_arm64.tar.gz"
-        sha256 "48e074dd02bc1bb27259d751dcf8b042984a0deab8501533eefd19a3f873a3e6"
-
-        def install
-          bin.install "ai"
-          bash_completion.install "completions/ai.bash" => "ai"
-          zsh_completion.install "completions/ai.zsh" => "_ai"
-          fish_completion.install "completions/ai.fish"
-        end
+    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+      url "https://github.com/joern1811/ai/releases/download/v0.5.1/ai_Linux_arm64.tar.gz"
+      sha256 "4932cd61b8fffe2f19dfb72a2bcc1ae446e08244c2c9f40e3a41b9479335007f"
+      define_method(:install) do
+        bin.install "ai"
+        bash_completion.install "completions/ai.bash" => "ai"
+        zsh_completion.install "completions/ai.zsh" => "_ai"
+        fish_completion.install "completions/ai.fish"
       end
     end
   end
