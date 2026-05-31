@@ -73,9 +73,14 @@ class GitHubPrivateRepositoryDownloadStrategy < CurlDownloadStrategy
   end
 
   def set_github_token
-    @github_token = ENV["HOMEBREW_GITHUB_API_TOKEN"]
+    # Prefer a per-owner token (HOMEBREW_GITHUB_API_TOKEN_<OWNER>) so users can
+    # scope fine-grained PATs to a single owner. Fall back to the global
+    # HOMEBREW_GITHUB_API_TOKEN when no owner-specific value is set.
+    owner_env = "HOMEBREW_GITHUB_API_TOKEN_#{@owner.upcase.gsub(/[^A-Z0-9]/, "_")}"
+    @github_token = ENV[owner_env] || ENV["HOMEBREW_GITHUB_API_TOKEN"]
     unless @github_token
-      raise CurlDownloadStrategyError, "Environmental variable HOMEBREW_GITHUB_API_TOKEN is required."
+      raise CurlDownloadStrategyError,
+        "Set #{owner_env} (fine-grained PAT scoped to #{@owner}) or HOMEBREW_GITHUB_API_TOKEN."
     end
 
     validate_github_repository_access!
