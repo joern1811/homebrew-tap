@@ -6,65 +6,53 @@ require_relative "lib/custom_download_strategy"
 class Pme < Formula
   desc "pme — Personal Management Extensions CLI"
   homepage "https://github.com/joern1811/pme"
-  version "0.3.0"
+  version "0.4.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/joern1811/pme/releases/download/v0.3.0/pme_0.3.0_macos_x86_64.tar.gz", using: GitHubPrivateRepositoryReleaseDownloadStrategy
-      sha256 "6569bce070e5074e9c5e7e477a7a13036460e74baeb5880eb18ab3abe208541f"
+      url "https://github.com/joern1811/pme/releases/download/v0.4.0/pme_0.4.0_macos_x86_64.tar.gz", using: GitHubPrivateRepositoryReleaseDownloadStrategy
+      sha256 "85f0768bb1ed66afdbbd07992eec4bab178de9f5cfaad4d2906751019b3c578e"
 
       define_method(:install) do
         bin.install "pme"
-        bash_output = Utils.safe_popen_read(bin/"pme", "completion", "bash")
-        (bash_completion/"pme").write bash_output
-        zsh_output = Utils.safe_popen_read(bin/"pme", "completion", "zsh")
-        (zsh_completion/"_pme").write zsh_output
-        fish_output = Utils.safe_popen_read(bin/"pme", "completion", "fish")
-        (fish_completion/"pme.fish").write fish_output
+        bash_completion.install "completions/pme.bash" => "pme"
+        zsh_completion.install "completions/pme.zsh" => "_pme"
+        fish_completion.install "completions/pme.fish"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/joern1811/pme/releases/download/v0.3.0/pme_0.3.0_macos_arm64.tar.gz", using: GitHubPrivateRepositoryReleaseDownloadStrategy
-      sha256 "8494cf1539b3b6fadd67790b6c74f6a764e541bd5b0ca681fad628e08f3e4647"
+      url "https://github.com/joern1811/pme/releases/download/v0.4.0/pme_0.4.0_macos_arm64.tar.gz", using: GitHubPrivateRepositoryReleaseDownloadStrategy
+      sha256 "428bb4b937308a7152141b1e9cf4490a81ce6cc0e5b4607661abfdcccdd1f0d5"
 
       define_method(:install) do
         bin.install "pme"
-        bash_output = Utils.safe_popen_read(bin/"pme", "completion", "bash")
-        (bash_completion/"pme").write bash_output
-        zsh_output = Utils.safe_popen_read(bin/"pme", "completion", "zsh")
-        (zsh_completion/"_pme").write zsh_output
-        fish_output = Utils.safe_popen_read(bin/"pme", "completion", "fish")
-        (fish_completion/"pme.fish").write fish_output
+        bash_completion.install "completions/pme.bash" => "pme"
+        zsh_completion.install "completions/pme.zsh" => "_pme"
+        fish_completion.install "completions/pme.fish"
       end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/joern1811/pme/releases/download/v0.3.0/pme_0.3.0_linux_x86_64.tar.gz", using: GitHubPrivateRepositoryReleaseDownloadStrategy
-      sha256 "1d1719a927da25290a8c8a8de918d57b2795efc29ba8f5f5bbfdd9074774772f"
+      url "https://github.com/joern1811/pme/releases/download/v0.4.0/pme_0.4.0_linux_x86_64.tar.gz", using: GitHubPrivateRepositoryReleaseDownloadStrategy
+      sha256 "665bcd8faf89be2de2f4a72806302e9eed392b29aeddbab91ebe84e8a70891c9"
       define_method(:install) do
         bin.install "pme"
-        bash_output = Utils.safe_popen_read(bin/"pme", "completion", "bash")
-        (bash_completion/"pme").write bash_output
-        zsh_output = Utils.safe_popen_read(bin/"pme", "completion", "zsh")
-        (zsh_completion/"_pme").write zsh_output
-        fish_output = Utils.safe_popen_read(bin/"pme", "completion", "fish")
-        (fish_completion/"pme.fish").write fish_output
+        bash_completion.install "completions/pme.bash" => "pme"
+        zsh_completion.install "completions/pme.zsh" => "_pme"
+        fish_completion.install "completions/pme.fish"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/joern1811/pme/releases/download/v0.3.0/pme_0.3.0_linux_arm64.tar.gz", using: GitHubPrivateRepositoryReleaseDownloadStrategy
-      sha256 "505d7ed9079b19242d41f5580fb4d3f07916039c9e2214fbf96849b6d6a5b486"
+      url "https://github.com/joern1811/pme/releases/download/v0.4.0/pme_0.4.0_linux_arm64.tar.gz", using: GitHubPrivateRepositoryReleaseDownloadStrategy
+      sha256 "86891127ada8ce281efda2fcf2fc12d334c00c43acdcc3ed1f564403e699c966"
       define_method(:install) do
         bin.install "pme"
-        bash_output = Utils.safe_popen_read(bin/"pme", "completion", "bash")
-        (bash_completion/"pme").write bash_output
-        zsh_output = Utils.safe_popen_read(bin/"pme", "completion", "zsh")
-        (zsh_completion/"_pme").write zsh_output
-        fish_output = Utils.safe_popen_read(bin/"pme", "completion", "fish")
-        (fish_completion/"pme.fish").write fish_output
+        bash_completion.install "completions/pme.bash" => "pme"
+        zsh_completion.install "completions/pme.zsh" => "_pme"
+        fish_completion.install "completions/pme.fish"
       end
     end
   end
